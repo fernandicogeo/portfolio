@@ -180,18 +180,23 @@ class ExportPortfolioCommand extends Command
     {
         $encodedCvPath = './files/' . rawurlencode($cvFilename);
         $escapedCvName = e($cvFilename);
+        $quotedRoot = preg_quote($exportRoot, '#');
 
-        $html = str_replace([
-            'href="' . $exportRoot . '/cv/download"',
-            'href="' . $exportRoot . '/cv/file"',
-            'src="' . $exportRoot . '/cv/file"',
-            'href="' . $exportRoot . '"',
-        ], [
-            'href="' . $encodedCvPath . '" download="' . $escapedCvName . '"',
-            'href="' . $encodedCvPath . '"',
-            'src="' . $encodedCvPath . '"',
-            'href="./index.html"',
-        ], $html);
+        $html = (string) preg_replace(
+            [
+                '#href="' . $quotedRoot . '/cv/download(\?v=\d+)?"#',
+                '#href="' . $quotedRoot . '/cv/file(\?v=\d+)?"#',
+                '#src="' . $quotedRoot . '/cv/file(\?v=\d+)?"#',
+            ],
+            [
+                'href="' . $encodedCvPath . '$1" download="' . $escapedCvName . '"',
+                'href="' . $encodedCvPath . '$1"',
+                'src="' . $encodedCvPath . '$1"',
+            ],
+            $html
+        );
+
+        $html = str_replace('href="' . $exportRoot . '"', 'href="./index.html"', $html);
 
         return str_replace($exportRoot . '/', './', $html);
     }

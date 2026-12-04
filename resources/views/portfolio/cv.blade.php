@@ -75,14 +75,14 @@
         <a href="{{ route('portfolio.index') }}" class="btn">&larr; Back to Portfolio</a>
         <span class="title">{{ $profile['cv_filename'] }}</span>
         <div class="actions">
-            <a href="{{ route('portfolio.cv.file') }}" target="_blank" rel="noopener noreferrer" class="btn">Open PDF Tab</a>
-            <a href="{{ route('portfolio.cv.download') }}" class="btn btn-primary">Download PDF</a>
+            <a href="{{ route('portfolio.cv.file', ['v' => $cvVersion]) }}" target="_blank" rel="noopener noreferrer" class="btn">Open PDF Tab</a>
+            <a href="{{ route('portfolio.cv.download', ['v' => $cvVersion]) }}" class="btn btn-primary">Download PDF</a>
         </div>
     </header>
 
     <main class="viewer-wrap">
         <iframe
-            src="{{ route('portfolio.cv.file') }}"
+            src="{{ route('portfolio.cv.file', ['v' => $cvVersion]) }}"
             title="{{ $profile['cv_filename'] }}"
             class="pdf-frame"
         ></iframe>

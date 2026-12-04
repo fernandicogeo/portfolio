@@ -62,9 +62,11 @@ class PortfolioController extends Controller
     public function cv(): View
     {
         $profile = config('portfolio.profile');
+        $filePath = $this->resolveCvPath();
 
         return view('portfolio.cv', [
             'profile' => $profile,
+            'cvVersion' => filemtime($filePath),
         ]);
     }
 
@@ -77,6 +79,7 @@ class PortfolioController extends Controller
 
         return response()->file($filePath, [
             'Content-Type' => 'application/pdf',
+            'Cache-Control' => 'no-cache, must-revalidate',
         ]);
     }
 
@@ -90,6 +93,7 @@ class PortfolioController extends Controller
 
         return response()->download($filePath, $filename, [
             'Content-Type' => 'application/pdf',
+            'Cache-Control' => 'no-cache, must-revalidate',
         ]);
     }
 
