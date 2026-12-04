@@ -50,6 +50,7 @@ class PortfolioController extends Controller
             'experiences' => $data['experiences'],
             'careerInterests' => $data['career_interests'],
             'skills' => $data['skills'],
+            'projectCategories' => $data['project_categories'] ?? [],
             'projects' => $projects,
         ]);
     }

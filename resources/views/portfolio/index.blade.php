@@ -1,16 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $profile['name'] }} — {{ $profile['role_line'] }}</title>
     <meta name="description" content="{{ $profile['summary'] }}">
+    <meta name="theme-color" content="#070b14">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ $profile['name'] }} — {{ $profile['role_line'] }}">
+    <meta property="og:description" content="{{ $profile['summary'] }}">
+    <meta property="og:url" content="{{ url('/') }}">
+    @if(!empty($profile['photo_url']))
+        <meta property="og:image" content="{{ $profile['photo_url'] }}">
+        <meta name="twitter:image" content="{{ $profile['photo_url'] }}">
+    @endif
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $profile['name'] }} — {{ $profile['role_line'] }}">
+    <meta name="twitter:description" content="{{ $profile['summary'] }}">
+
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('portfolio-theme');
+                if (saved === 'light' || saved === 'dark') {
+                    document.documentElement.setAttribute('data-theme', saved);
+                }
+            } catch (e) {}
+        })();
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/portfolio.css') }}?v={{ filemtime(public_path('css/portfolio.css')) }}">
 </head>
 <body>
+    <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
     <div class="bg-grid" aria-hidden="true"></div>
 
     <!-- Header / Navigation -->
@@ -33,6 +63,10 @@
             </nav>
 
             <div class="nav-actions">
+                <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to light mode" title="Toggle Dark / Light Mode">
+                    <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                    <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
                 <a href="{{ route('portfolio.cv.download') }}" class="btn btn-primary btn-sm">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                     Download CV
@@ -174,7 +208,7 @@
                         </h3>
                         <div class="timeline">
                             @foreach($experiences as $exp)
-                                <div class="timeline-item">
+                                <div class="timeline-item {{ $loop->index >= 3 ? 'timeline-item-extra is-collapsed' : '' }}">
                                     <div class="timeline-head">
                                         <h4 class="timeline-role">{{ $exp['role'] }}</h4>
                                         <span class="timeline-period mono">{{ $exp['period'] }}</span>
@@ -184,6 +218,19 @@
                                 </div>
                             @endforeach
                         </div>
+                        @if(count($experiences) > 3)
+                            <div class="exp-toggle-wrap">
+                                <button
+                                    id="expToggleBtn"
+                                    type="button"
+                                    class="btn btn-ghost btn-sm"
+                                    data-total-count="{{ count($experiences) }}"
+                                    aria-expanded="false"
+                                >
+                                    Show All Experience ({{ count($experiences) }})
+                                </button>
+                            </div>
+                        @endif
                     </article>
 
                     <!-- Career Interests + Download CV -->
@@ -271,9 +318,24 @@
                     <div>
                         <span class="section-kicker">Featured Projects</span>
                         <h2 class="section-title">Selected Works</h2>
-                        <p class="section-desc">Click any project card to view full project details and slide through its screenshots.</p>
+                        <p class="section-desc">Filter by domain or click any project card to view impact highlights and slide through its screenshots.</p>
                     </div>
                 </div>
+
+                @if(!empty($projectCategories))
+                    <div class="project-filters reveal" role="group" aria-label="Filter projects by category">
+                        @foreach($projectCategories as $cat)
+                            <button
+                                type="button"
+                                class="filter-btn {{ $loop->first ? 'active' : '' }}"
+                                data-filter-category="{{ $cat['key'] }}"
+                                aria-pressed="{{ $loop->first ? 'true' : 'false' }}"
+                            >
+                                {{ $cat['label'] }}
+                            </button>
+                        @endforeach
+                    </div>
+                @endif
 
                 <div class="projects-grid">
                     @foreach($projects as $project)
@@ -284,6 +346,7 @@
                         <button
                             type="button"
                             class="project-card reveal"
+                            data-category="{{ $project['category'] ?? 'web' }}"
                             data-project-json="{{ json_encode($project, JSON_HEX_APOS | JSON_HEX_QUOT) }}"
                             aria-label="Open details for {{ $project['name'] }}"
                         >
@@ -293,6 +356,7 @@
                                         src="{{ $cover['url'] }}"
                                         alt="{{ $project['name'] }} screenshot"
                                         loading="lazy"
+                                        decoding="async"
                                     >
                                 @else
                                     <div class="shot-placeholder">
@@ -310,7 +374,7 @@
                                         </div>
 
                                         <div class="shot-footer mono">
-                                            <span>{{ $project['slug'] }}</span>
+                                            <span>{{ $project['category_label'] ?? $project['slug'] }}</span>
                                             <span>{{ $project['timeline'] }}</span>
                                         </div>
                                     </div>
@@ -332,6 +396,14 @@
                                 </div>
                                 <h3 class="project-name">{{ $project['name'] }}</h3>
                                 <p class="project-desc">{{ $project['short_desc'] }}</p>
+
+                                @if(!empty($project['impact']))
+                                    <div class="project-impact-row">
+                                        @foreach($project['impact'] as $imp)
+                                            <span class="impact-pill">{{ $imp }}</span>
+                                        @endforeach
+                                    </div>
+                                @endif
                             </div>
                         </button>
                     @endforeach
@@ -473,11 +545,17 @@
             </div>
 
             <div class="modal-body">
+                <div id="modalProjectImpact" class="modal-impact-row"></div>
                 <p id="modalProjectDesc" class="modal-desc"></p>
                 <div id="modalProjectTech" class="pill-wrap"></div>
+                <div id="modalProjectLinks" class="modal-links"></div>
             </div>
         </div>
     </div>
+
+    <button id="backToTop" class="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
 
     <div id="copyToast" class="copy-toast" role="status" aria-live="polite"></div>
 

@@ -22,10 +22,20 @@ class PortfolioTest extends TestCase
         $response->assertSee('https://www.instagram.com/fernandicogeo_', false);
         $response->assertSee('files/FOTO%20-%20FERNANDICO%20GEOVARDO.png', false);
 
-        // About Me, Education, Work Experience, Career Interests
+        // Open Graph, Favicon, Theme Toggle & Mobile UX Controls
+        $response->assertSee('favicon.svg', false);
+        $response->assertSee('og:title', false);
+        $response->assertSee('og:image', false);
+        $response->assertSee('twitter:card', false);
+        $response->assertSee('themeToggle', false);
+        $response->assertSee('scrollProgress', false);
+        $response->assertSee('backToTop', false);
+
+        // About Me, Education, Work Experience (+ collapse toggle), Career Interests
         $response->assertSee('Brief Profile');
         $response->assertSee('Education');
         $response->assertSee('Work Experience');
+        $response->assertSee('Show All Experience (7)');
         $response->assertSee('Career Interests');
         $response->assertSee('System Analyst');
         $response->assertDontSee('Business Process Automation');
@@ -36,11 +46,26 @@ class PortfolioTest extends TestCase
         $response->assertSee('.NET');
         $response->assertSee('SQL Server');
         $response->assertSee('API Development');
+        $response->assertSee('President, BEM KM Faculty of Computer Science, Sriwijaya University');
+        $response->assertSee('President, HMIF (Informatics Student Association), Sriwijaya University');
         $response->assertDontSee('SAP Data Automation');
 
-        // Featured Projects + slider modal hooks
+        // Featured Projects + category filters + impact + live links + slider modal hooks
         $response->assertSee('Featured Projects');
+        $response->assertSee('data-filter-category="manufacturing"', false);
+        $response->assertSee('data-filter-category="web"', false);
+        $response->assertSee('data-filter-category="mobile"', false);
+        $response->assertSee('RMWH Labeling Schedule');
+        $response->assertSee('RMWH Occupancy Area');
         $response->assertSee('Overall Equipment Effectiveness (OEE) Monitoring');
+        $response->assertSee('Sep 2026 – Present');
+        $response->assertSee('May 2026 – Aug 2026');
+        $response->assertSee('Jan 2026 – Apr 2026');
+        $response->assertSee('Apr 2025 – Dec 2025');
+        $response->assertSee('Sep 2024 – Mar 2025');
+        $response->assertSee('~19k–22k Sheets/Year Saved');
+        $response->assertSee('Visit Live Site (easydata.my.id)');
+        $response->assertSee('Visit Portal (kelas.pertaminagas.com)');
         $response->assertSee('Screenshot Coming Soon');
         $response->assertSee('projectModal');
         $response->assertSee('carouselTrack');
