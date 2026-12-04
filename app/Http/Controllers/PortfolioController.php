@@ -25,7 +25,7 @@ class PortfolioController extends Controller
                     'path' => $relativePath,
                     'caption' => $shot['caption'] ?? '',
                     'has_image' => $hasImage,
-                    'url' => $hasImage ? asset($relativePath) : null,
+                    'url' => $hasImage ? asset($relativePath) . '?v=' . filemtime($fullPath) : null,
                 ];
             }, $project['screenshots'] ?? []);
 
@@ -37,10 +37,11 @@ class PortfolioController extends Controller
 
         $profile = $data['profile'];
         $photoRel = $profile['photo'] ?? '';
-        $hasPhoto = $photoRel !== '' && is_file(public_path($photoRel));
+        $photoFullPath = $photoRel !== '' ? public_path($photoRel) : '';
+        $hasPhoto = $photoRel !== '' && is_file($photoFullPath);
         $profile['has_photo'] = $hasPhoto;
         $profile['photo_url'] = $hasPhoto
-            ? asset(implode('/', array_map('rawurlencode', explode('/', $photoRel))))
+            ? asset(implode('/', array_map('rawurlencode', explode('/', $photoRel)))) . '?v=' . filemtime($photoFullPath)
             : null;
 
         return view('portfolio.index', [
