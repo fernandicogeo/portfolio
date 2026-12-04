@@ -57,6 +57,8 @@ class PortfolioTest extends TestCase
         $response->assertSee('data-filter-category="mobile"', false);
         $response->assertSee('RMWH Labeling Schedule');
         $response->assertSee('RMWH Occupancy Area');
+        $response->assertSee('KISS – Kopinfra Information Support System');
+        $response->assertSee('Automatic Assign Workflow');
         $response->assertSee('Overall Equipment Effectiveness (OEE) Monitoring');
         $response->assertSee('Sep 2026 – Present');
         $response->assertSee('May 2026 – Aug 2026');
