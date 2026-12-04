@@ -66,7 +66,7 @@ class PortfolioTest extends TestCase
         $response->assertSee('~19k–22k Sheets/Year Saved');
         $response->assertSee('Visit Live Site (easydata.my.id)');
         $response->assertSee('Visit Portal (kelas.pertaminagas.com)');
-        $response->assertSee('Screenshot Coming Soon');
+        $response->assertSee('images/projects/rmwh-labeling-schedule-1.png', false);
         $response->assertSee('projectModal');
         $response->assertSee('carouselTrack');
 
