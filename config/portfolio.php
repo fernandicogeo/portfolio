@@ -185,8 +185,10 @@ return [
             'tech' => ['PHPRunner', 'CodeIgniter', 'MySQL'],
             'links' => [],
             'screenshots' => [
-                ['path' => 'images/projects/rmwh-labeling-schedule-1.png', 'caption' => 'SPPR Priority & Labeling Schedule'],
-                ['path' => 'images/projects/rmwh-labeling-schedule-2.png', 'caption' => 'Operator Workload & Progress Monitoring'],
+                ['path' => 'images/projects/rmwh-labeling-schedule-1.png', 'caption' => 'Labeling Schedule Dashboard (Dummy Data)'],
+                ['path' => 'images/projects/rmwh-labeling-schedule-2.png', 'caption' => 'Labeling Activity Assignment (Dummy Data)'],
+                ['path' => 'images/projects/rmwh-labeling-schedule-3.png', 'caption' => 'Operator Scan Menu (Dummy Data)'],
+                ['path' => 'images/projects/rmwh-labeling-schedule-4.png', 'caption' => 'Operator Activity (Dummy Data)'],
             ],
         ],
         [
@@ -203,8 +205,8 @@ return [
             'tech' => ['PHPRunner', 'CodeIgniter', 'MySQL'],
             'links' => [],
             'screenshots' => [
-                ['path' => 'images/projects/rmwh-occupancy-area-1.png', 'caption' => 'Plant-Wide Warehouse Occupancy View'],
-                ['path' => 'images/projects/rmwh-occupancy-area-2.png', 'caption' => 'Area Capacity & Utilization Breakdown'],
+                ['path' => 'images/projects/rmwh-occupancy-area-1.png', 'caption' => 'Occupancy Dashboard (Dummy Data)'],
+                ['path' => 'images/projects/rmwh-occupancy-area-2.png', 'caption' => 'Import Data from SAP (Dummy Data)'],
             ],
         ],
         [
@@ -221,9 +223,7 @@ return [
             'tech' => ['PHPRunner', 'CodeIgniter', 'MySQL'],
             'links' => [],
             'screenshots' => [
-                ['path' => 'images/projects/mpc-stock-monitoring-1.png', 'caption' => 'Integrated Stock Control Dashboard'],
-                ['path' => 'images/projects/mpc-stock-monitoring-2.png', 'caption' => 'Automated Multi-File Data Processing'],
-                ['path' => 'images/projects/mpc-stock-monitoring-3.png', 'caption' => 'Stock Movement & History Tracking'],
+                ['path' => 'images/projects/mpc-stock-monitoring-1.png', 'caption' => 'MPC Stock Dashboard (Dummy Data)'],
             ],
         ],
         [
@@ -240,9 +240,10 @@ return [
             'tech' => ['CodeIgniter', 'PHPRunner', 'MySQL', 'Email Automation'],
             'links' => [],
             'screenshots' => [
-                ['path' => 'images/projects/kalibrasi-digital-1.png', 'caption' => 'Calibration Schedule & Monitoring'],
-                ['path' => 'images/projects/kalibrasi-digital-2.png', 'caption' => 'Automated Pass/Fail Calculation Form'],
-                ['path' => 'images/projects/kalibrasi-digital-3.png', 'caption' => 'Digital Calibration Certificate Output'],
+                ['path' => 'images/projects/kalibrasi-digital-1.png', 'caption' => 'Calibration Transaction Dashboard & Todo List (Dummy Data)'],
+                ['path' => 'images/projects/kalibrasi-digital-2.png', 'caption' => 'Calibration Testing Form (Dummy Data)'],
+                ['path' => 'images/projects/kalibrasi-digital-3.png', 'caption' => 'Add Master Sub Calibration Page (Dummy Data)'],
+                ['path' => 'images/projects/kalibrasi-digital-4.png', 'caption' => 'Teknisi Report Page (Dummy Data)'],
             ],
         ],
         [
@@ -259,9 +260,7 @@ return [
             'tech' => ['CodeIgniter', 'PHPRunner', 'MySQL', 'SCADA / HMI'],
             'links' => [],
             'screenshots' => [
-                ['path' => 'images/projects/oee-monitoring-1.png', 'caption' => 'Real-Time OEE Overview Dashboard'],
-                ['path' => 'images/projects/oee-monitoring-2.png', 'caption' => 'Availability, Performance & Quality Breakdown'],
-                ['path' => 'images/projects/oee-monitoring-3.png', 'caption' => 'Machine Status & SCADA Data Log'],
+                ['path' => 'images/projects/oee-monitoring-1.png', 'caption' => 'Real-Time OEE Overview Dashboard (Dummy Data)'],
             ],
         ],
         [
@@ -280,6 +279,7 @@ return [
             'screenshots' => [
                 ['path' => 'images/projects/sashi-vendor-management-1.png', 'caption' => 'Vendor Portal & Registration Flow'],
                 ['path' => 'images/projects/sashi-vendor-management-2.png', 'caption' => 'Approval Workflow & BAST Management'],
+                ['path' => 'images/projects/sashi-vendor-management-3.png', 'caption' => 'Approval Workflow & BAST Management'],
             ],
         ],
         [
@@ -298,9 +298,7 @@ return [
                 ['label' => 'Visit Live Site (easydata.my.id)', 'url' => 'https://easydata.my.id'],
             ],
             'screenshots' => [
-                ['path' => 'images/projects/easydata-ecommerce-1.png', 'caption' => 'Storefront & Product Catalog'],
-                ['path' => 'images/projects/easydata-ecommerce-2.png', 'caption' => 'Checkout & Payment Gateway Flow'],
-                ['path' => 'images/projects/easydata-ecommerce-3.png', 'caption' => 'Order Management Panel'],
+                ['path' => 'images/projects/easydata-ecommerce-1.png', 'caption' => 'Product Detail Page (Dummy Data)'],
             ],
         ],
         [
@@ -317,8 +315,7 @@ return [
             'tech' => ['Kotlin', 'Android', 'MySQL', 'API Development'],
             'links' => [],
             'screenshots' => [
-                ['path' => 'images/projects/signtalk-android-1.png', 'caption' => 'SignTalk Translation Screen'],
-                ['path' => 'images/projects/signtalk-android-2.png', 'caption' => 'Accessible Dictionary & Gesture View'],
+                ['path' => 'images/projects/signtalk-android-1.png', 'caption' => 'SignTalk Translation Home Page'],
             ],
         ],
         [
@@ -337,9 +334,9 @@ return [
                 ['label' => 'Visit Portal (kelas.pertaminagas.com)', 'url' => 'https://kelas.pertaminagas.com'],
             ],
             'screenshots' => [
-                ['path' => 'images/projects/pertaminagas-internship-portal-1.png', 'caption' => 'Internship Portal Landing & Registration'],
-                ['path' => 'images/projects/pertaminagas-internship-portal-2.png', 'caption' => 'Applicant Selection & Status Tracking'],
-                ['path' => 'images/projects/pertaminagas-internship-portal-3.png', 'caption' => 'Automated SPKL & Evaluation Generator'],
+                ['path' => 'images/projects/pertaminagas-internship-portal-1.png', 'caption' => 'Internship Portal Landing Page'],
+                ['path' => 'images/projects/pertaminagas-internship-portal-2.png', 'caption' => 'Application Form Page'],
+                ['path' => 'images/projects/pertaminagas-internship-portal-3.png', 'caption' => 'Announcement Page'],
             ],
         ],
     ],
