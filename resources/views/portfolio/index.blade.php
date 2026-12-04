@@ -530,6 +530,10 @@
 
             <div id="carouselStage" class="carousel-stage">
                 <span id="carouselCounter" class="carousel-counter mono">1 / 1</span>
+                <span id="carouselZoomHint" class="carousel-zoom-hint mono">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                    Click image for fullscreen
+                </span>
                 <div id="carouselTrack" class="carousel-track"></div>
                 <button id="carouselPrev" type="button" class="carousel-btn carousel-prev" aria-label="Previous Screenshot">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
@@ -550,6 +554,29 @@
                 <div id="modalProjectTech" class="pill-wrap"></div>
                 <div id="modalProjectLinks" class="modal-links"></div>
             </div>
+        </div>
+    </div>
+
+    <!-- Fullscreen Project Screenshot Lightbox -->
+    <div id="imageFullscreen" class="image-fullscreen" role="dialog" aria-modal="true" aria-labelledby="fullscreenCaption">
+        <div class="fullscreen-topbar">
+            <div class="fullscreen-meta">
+                <span id="fullscreenCounter" class="fullscreen-counter mono">1 / 1</span>
+                <span id="fullscreenCaption" class="fullscreen-caption"></span>
+            </div>
+            <button id="fullscreenClose" type="button" class="fullscreen-close" aria-label="Close Fullscreen Image">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+
+        <div id="fullscreenStage" class="fullscreen-stage">
+            <img id="fullscreenImg" src="" alt="Fullscreen project screenshot" class="fullscreen-img">
+            <button id="fullscreenPrev" type="button" class="carousel-btn carousel-prev" aria-label="Previous Fullscreen Screenshot">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button id="fullscreenNext" type="button" class="carousel-btn carousel-next" aria-label="Next Fullscreen Screenshot">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
         </div>
     </div>
 

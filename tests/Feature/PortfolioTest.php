@@ -66,8 +66,15 @@ class PortfolioTest extends TestCase
         $response->assertSee('~19k–22k Sheets/Year Saved');
         $response->assertSee('Visit Live Site (easydata.my.id)');
         $response->assertSee('Visit Portal (kelas.pertaminagas.com)');
+        $response->assertSee('KUD — Livestock & Financial Management System');
+        $response->assertSee('TamanPempek — Culinary E-Commerce App');
+        $response->assertSee('Nov 2024 – Mar 2025');
+        $response->assertSee('Jun 2024 – Aug 2024');
         $response->assertSee('images/projects/rmwh-labeling-schedule-1.png', false);
+        $response->assertSee('Screenshot Coming Soon');
         $response->assertSee('projectModal');
+        $response->assertSee('imageFullscreen');
+        $response->assertSee('fullscreenImg');
         $response->assertSee('carouselTrack');
 
         // Contact

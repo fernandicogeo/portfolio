@@ -184,13 +184,25 @@ document.addEventListener('DOMContentLoaded', () => {
     const carouselDots = document.getElementById('carouselDots');
     const carouselCaption = document.getElementById('carouselCaption');
     const carouselCounter = document.getElementById('carouselCounter');
+    const carouselZoomHint = document.getElementById('carouselZoomHint');
     const prevBtn = document.getElementById('carouselPrev');
     const nextBtn = document.getElementById('carouselNext');
     const carouselStage = document.getElementById('carouselStage');
 
+    // Fullscreen Image Lightbox
+    const fullscreenModal = document.getElementById('imageFullscreen');
+    const fullscreenImg = document.getElementById('fullscreenImg');
+    const fullscreenCaption = document.getElementById('fullscreenCaption');
+    const fullscreenCounter = document.getElementById('fullscreenCounter');
+    const fullscreenClose = document.getElementById('fullscreenClose');
+    const fullscreenPrev = document.getElementById('fullscreenPrev');
+    const fullscreenNext = document.getElementById('fullscreenNext');
+    const fullscreenStage = document.getElementById('fullscreenStage');
+
     let activeSlides = [];
     let currentIndex = 0;
     let lastFocusedElement = null;
+    let lastModalTrigger = null;
 
     const escapeHtml = (str) =>
         String(str).replace(/[&<>"']/g, (ch) => ({
@@ -208,6 +220,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const current = activeSlides[currentIndex];
         if (carouselCaption) carouselCaption.textContent = current.caption || 'Project Preview';
         if (carouselCounter) carouselCounter.textContent = `${currentIndex + 1} / ${activeSlides.length}`;
+        if (carouselZoomHint) {
+            carouselZoomHint.classList.toggle('visible', Boolean(current.has_image && current.url));
+        }
 
         if (carouselDots) {
             carouselDots.querySelectorAll('.carousel-dot').forEach((dot, idx) => {
@@ -220,6 +235,61 @@ document.addEventListener('DOMContentLoaded', () => {
         if (nextBtn) nextBtn.style.display = multiple ? 'inline-flex' : 'none';
     };
 
+    const getImageSlideIndices = () =>
+        activeSlides.reduce((acc, slide, idx) => {
+            if (slide.has_image && slide.url) acc.push(idx);
+            return acc;
+        }, []);
+
+    const updateFullscreenUI = () => {
+        if (!fullscreenModal || !fullscreenImg || !activeSlides.length) return;
+        const current = activeSlides[currentIndex];
+        if (!current || !current.has_image || !current.url) return;
+
+        fullscreenImg.src = current.url;
+        fullscreenImg.alt = `${modalTitle ? modalTitle.textContent : 'Project'} - ${current.caption || 'Screenshot'}`;
+        if (fullscreenCaption) fullscreenCaption.textContent = current.caption || 'Project Screenshot';
+
+        const imageIndices = getImageSlideIndices();
+        const pos = Math.max(0, imageIndices.indexOf(currentIndex));
+        if (fullscreenCounter) fullscreenCounter.textContent = `${pos + 1} / ${imageIndices.length}`;
+
+        const hasMultipleImages = imageIndices.length > 1;
+        if (fullscreenPrev) fullscreenPrev.style.display = hasMultipleImages ? 'inline-flex' : 'none';
+        if (fullscreenNext) fullscreenNext.style.display = hasMultipleImages ? 'inline-flex' : 'none';
+    };
+
+    const openFullscreen = (index, triggerEl) => {
+        const targetIndex = typeof index === 'number' ? index : currentIndex;
+        const slide = activeSlides[targetIndex];
+        if (!fullscreenModal || !slide || !slide.has_image || !slide.url) return;
+
+        lastModalTrigger = triggerEl || document.activeElement;
+        currentIndex = targetIndex;
+        updateSlideUI();
+        updateFullscreenUI();
+        fullscreenModal.classList.add('open');
+        if (fullscreenClose) fullscreenClose.focus();
+    };
+
+    const closeFullscreen = () => {
+        if (!fullscreenModal) return;
+        fullscreenModal.classList.remove('open');
+        if (lastModalTrigger && typeof lastModalTrigger.focus === 'function') {
+            lastModalTrigger.focus();
+        }
+    };
+
+    const stepFullscreen = (delta) => {
+        const imageIndices = getImageSlideIndices();
+        if (imageIndices.length <= 1) return;
+        const pos = Math.max(0, imageIndices.indexOf(currentIndex));
+        const nextPos = (pos + delta + imageIndices.length) % imageIndices.length;
+        currentIndex = imageIndices[nextPos];
+        updateSlideUI();
+        updateFullscreenUI();
+    };
+
     const goToSlide = (index) => {
         if (!activeSlides.length) return;
         currentIndex = (index + activeSlides.length) % activeSlides.length;
@@ -228,7 +298,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const buildSlideContent = (project, slide, idx, total) => {
         if (slide.has_image && slide.url) {
-            return `<img src="${escapeHtml(slide.url)}" alt="${escapeHtml(project.name)} - ${escapeHtml(slide.caption || `Slide ${idx + 1}`)}" decoding="async">`;
+            return `<img src="${escapeHtml(slide.url)}" alt="${escapeHtml(project.name)} - ${escapeHtml(slide.caption || `Slide ${idx + 1}`)}" class="carousel-img-zoomable" data-zoom-index="${idx}" tabindex="0" role="button" aria-label="View ${escapeHtml(slide.caption || `Slide ${idx + 1}`)} in fullscreen" decoding="async">`;
         }
 
         return `
@@ -300,6 +370,17 @@ document.addEventListener('DOMContentLoaded', () => {
             })
             .join('');
 
+        carouselTrack.querySelectorAll('[data-zoom-index]').forEach((imgEl) => {
+            const idx = Number(imgEl.getAttribute('data-zoom-index'));
+            imgEl.addEventListener('click', () => openFullscreen(idx, imgEl));
+            imgEl.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openFullscreen(idx, imgEl);
+                }
+            });
+        });
+
         if (carouselDots) {
             carouselDots.innerHTML = activeSlides
                 .map((_, idx) => `<button type="button" class="carousel-dot" aria-label="Go to slide ${idx + 1}" data-slide-index="${idx}"></button>`)
@@ -322,6 +403,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const closeProjectModal = () => {
         if (!modal) return;
+        if (fullscreenModal && fullscreenModal.classList.contains('open')) {
+            fullscreenModal.classList.remove('open');
+        }
         modal.classList.remove('open');
         document.body.classList.remove('modal-open');
         if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
@@ -350,7 +434,19 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Touch swipe support on carousel
+    if (fullscreenClose) fullscreenClose.addEventListener('click', closeFullscreen);
+    if (fullscreenPrev) fullscreenPrev.addEventListener('click', () => stepFullscreen(-1));
+    if (fullscreenNext) fullscreenNext.addEventListener('click', () => stepFullscreen(1));
+
+    if (fullscreenModal) {
+        fullscreenModal.addEventListener('click', (event) => {
+            if (event.target === fullscreenModal || event.target === fullscreenStage) {
+                closeFullscreen();
+            }
+        });
+    }
+
+    // Touch swipe support on carousel and fullscreen viewer
     if (carouselStage) {
         let touchStartX = 0;
         carouselStage.addEventListener('touchstart', (e) => {
@@ -365,7 +461,27 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { passive: true });
     }
 
+    if (fullscreenStage) {
+        let fsTouchStartX = 0;
+        fullscreenStage.addEventListener('touchstart', (e) => {
+            fsTouchStartX = e.changedTouches[0].clientX;
+        }, { passive: true });
+
+        fullscreenStage.addEventListener('touchend', (e) => {
+            const deltaX = e.changedTouches[0].clientX - fsTouchStartX;
+            if (Math.abs(deltaX) > 40) {
+                stepFullscreen(deltaX < 0 ? 1 : -1);
+            }
+        }, { passive: true });
+    }
+
     document.addEventListener('keydown', (event) => {
+        if (fullscreenModal && fullscreenModal.classList.contains('open')) {
+            if (event.key === 'Escape') closeFullscreen();
+            if (event.key === 'ArrowLeft') stepFullscreen(-1);
+            if (event.key === 'ArrowRight') stepFullscreen(1);
+            return;
+        }
         if (!modal || !modal.classList.contains('open')) return;
         if (event.key === 'Escape') closeProjectModal();
         if (event.key === 'ArrowLeft') goToSlide(currentIndex - 1);

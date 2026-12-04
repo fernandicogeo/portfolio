@@ -52,9 +52,11 @@ class ExportPortfolioCommandTest extends TestCase
         $this->assertStringContainsString('.\/images\/projects\/rmwh-labeling-schedule-1.png', $indexHtml);
         $this->assertStringContainsString('"has_image":true', html_entity_decode($indexHtml, ENT_QUOTES));
         $this->assertStringContainsString('https://fernandicogeo.github.io/portfolio/', $indexHtml);
+        $this->assertStringContainsString('imageFullscreen', $indexHtml);
+        $this->assertStringContainsString('KUD — Livestock &amp; Financial Management System', $indexHtml);
+        $this->assertStringContainsString('TamanPempek — Culinary E-Commerce App', $indexHtml);
 
         $this->assertStringNotContainsString('portfolio-export.local', $indexHtml);
-        $this->assertStringNotContainsString('Screenshot Coming Soon', $indexHtml);
 
         // CV preview page works offline/statically
         $this->assertStringContainsString('./index.html', $cvHtml);
