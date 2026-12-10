@@ -113,7 +113,9 @@ class PortfolioTest extends TestCase
         $viewResponse = $this->get('/portfolio/pdf-view');
         $viewResponse->assertStatus(200);
         $viewResponse->assertSee('https://fernandicogeo.github.io/portfolio', false);
-        $viewResponse->assertSee('Featured Projects &amp; Screenshot Gallery', false);
+        $viewResponse->assertDontSee('Source Repo');
+        $viewResponse->assertDontSee('https://github.com/fernandicogeo/portfolio', false);
+        $viewResponse->assertSee('Featured Projects');
         $viewResponse->assertSee('RMWH Labeling Schedule');
 
         $downloadResponse = $this->get('/portfolio/download');
