@@ -20,8 +20,10 @@ return [
         'linkedin' => 'https://www.linkedin.com/in/fernandicogeo',
         'github' => 'https://github.com/fernandicogeo',
         'repository' => 'https://github.com/fernandicogeo/portfolio',
+        'live_url' => 'https://fernandicogeo.github.io/portfolio',
         'instagram' => 'https://www.instagram.com/fernandicogeo_',
         'cv_filename' => 'CV ATS - FERNANDICO GEOVARDO.pdf',
+        'portfolio_pdf_filename' => 'Portfolio - Fernandico Geovardo.pdf',
         'photo' => 'files/FOTO - FERNANDICO GEOVARDO.png',
     ],
 

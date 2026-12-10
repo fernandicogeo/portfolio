@@ -16,6 +16,8 @@ class PortfolioTest extends TestCase
         $response->assertSee('S. Kom., Sriwijaya University');
         $response->assertSee('View Projects');
         $response->assertSee('Download CV');
+        $response->assertSee('Download Portfolio PDF');
+        $response->assertSee('/portfolio/download', false);
         $response->assertSee('https://www.linkedin.com/in/fernandicogeo', false);
         $response->assertSee('https://github.com/fernandicogeo', false);
         $response->assertSee('https://github.com/fernandicogeo/portfolio', false);
@@ -104,5 +106,19 @@ class PortfolioTest extends TestCase
         $downloadResponse->assertStatus(200);
         $downloadResponse->assertHeader('content-type', 'application/pdf');
         $downloadResponse->assertDownload('CV ATS - FERNANDICO GEOVARDO.pdf');
+    }
+
+    public function test_portfolio_pdf_view_and_download_work_correctly(): void
+    {
+        $viewResponse = $this->get('/portfolio/pdf-view');
+        $viewResponse->assertStatus(200);
+        $viewResponse->assertSee('https://fernandicogeo.github.io/portfolio', false);
+        $viewResponse->assertSee('Featured Projects &amp; Screenshot Gallery', false);
+        $viewResponse->assertSee('RMWH Labeling Schedule');
+
+        $downloadResponse = $this->get('/portfolio/download');
+        $downloadResponse->assertStatus(200);
+        $downloadResponse->assertHeader('content-type', 'application/pdf');
+        $downloadResponse->assertDownload('Portfolio - Fernandico Geovardo.pdf');
     }
 }

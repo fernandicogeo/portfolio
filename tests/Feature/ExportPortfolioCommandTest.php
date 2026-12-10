@@ -38,6 +38,7 @@ class ExportPortfolioCommandTest extends TestCase
         $this->assertFileExists($exportRoot . DIRECTORY_SEPARATOR . 'css' . DIRECTORY_SEPARATOR . 'portfolio.css');
         $this->assertFileExists($exportRoot . DIRECTORY_SEPARATOR . 'js' . DIRECTORY_SEPARATOR . 'portfolio.js');
         $this->assertFileExists($exportRoot . DIRECTORY_SEPARATOR . 'files' . DIRECTORY_SEPARATOR . 'CV ATS - FERNANDICO GEOVARDO.pdf');
+        $this->assertFileExists($exportRoot . DIRECTORY_SEPARATOR . 'files' . DIRECTORY_SEPARATOR . 'Portfolio - Fernandico Geovardo.pdf');
         $this->assertFileExists($exportRoot . DIRECTORY_SEPARATOR . 'images' . DIRECTORY_SEPARATOR . 'projects' . DIRECTORY_SEPARATOR . 'rmwh-labeling-schedule-1.png');
 
         $indexHtml = File::get($indexPath);
@@ -48,6 +49,7 @@ class ExportPortfolioCommandTest extends TestCase
         $this->assertStringContainsString('./js/portfolio.js', $indexHtml);
         $this->assertStringContainsString('./favicon.svg', $indexHtml);
         $this->assertStringContainsString('./cv.html', $indexHtml);
+        $this->assertStringContainsString('./files/Portfolio%20-%20Fernandico%20Geovardo.pdf', $indexHtml);
         $this->assertStringContainsString('./images/projects/rmwh-labeling-schedule-1.png', $indexHtml);
         $this->assertStringContainsString('.\/images\/projects\/rmwh-labeling-schedule-1.png', $indexHtml);
         $this->assertStringContainsString('"has_image":true', html_entity_decode($indexHtml, ENT_QUOTES));

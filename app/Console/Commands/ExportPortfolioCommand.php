@@ -38,6 +38,7 @@ class ExportPortfolioCommand extends Command
 
         $exportRoot = 'http://portfolio-export.local';
         $cvFilename = (string) ($config['profile']['cv_filename'] ?? 'CV ATS - FERNANDICO GEOVARDO.pdf');
+        $portfolioPdfFilename = (string) ($config['profile']['portfolio_pdf_filename'] ?? 'Portfolio - Fernandico Geovardo.pdf');
 
         URL::forceRootUrl($exportRoot);
 
@@ -51,7 +52,7 @@ class ExportPortfolioCommand extends Command
             URL::forceRootUrl(null);
         }
 
-        $staticHomeHtml = $this->rewriteHomeHtml($rawHomeHtml, $exportRoot, $siteUrl, $cvFilename);
+        $staticHomeHtml = $this->rewriteHomeHtml($rawHomeHtml, $exportRoot, $siteUrl, $cvFilename, $portfolioPdfFilename);
         $staticCvHtml = $this->rewriteCvHtml($rawCvHtml, $exportRoot, $cvFilename);
 
         $this->prepareOutputDirectory($outputDir);
@@ -92,6 +93,11 @@ class ExportPortfolioCommand extends Command
             $this->warn("Missing CV PDF file: public/files/{$cvFilename}");
         }
 
+        $portfolioPdfFilename = (string) ($profile['portfolio_pdf_filename'] ?? '');
+        if ($portfolioPdfFilename !== '' && !is_file(public_path('files/' . $portfolioPdfFilename))) {
+            $this->warn("Missing Portfolio PDF file: public/files/{$portfolioPdfFilename}");
+        }
+
         $missingCount = 0;
         $totalCount = 0;
 
@@ -119,10 +125,12 @@ class ExportPortfolioCommand extends Command
     /**
      * Rewrite rendered index HTML URLs for relative GitHub Pages hosting.
      */
-    private function rewriteHomeHtml(string $html, string $exportRoot, string $siteUrl, string $cvFilename): string
+    private function rewriteHomeHtml(string $html, string $exportRoot, string $siteUrl, string $cvFilename, string $portfolioPdfFilename): string
     {
         $encodedCvPath = './files/' . rawurlencode($cvFilename);
         $escapedCvName = e($cvFilename);
+        $encodedPortfolioPdfPath = './files/' . rawurlencode($portfolioPdfFilename);
+        $escapedPortfolioPdfName = e($portfolioPdfFilename);
         $escapedRoot = str_replace('/', '\/', $exportRoot);
 
         // Preserve absolute URLs for Open Graph / Twitter metadata
@@ -138,6 +146,7 @@ class ExportPortfolioCommand extends Command
 
         // Rewrite HTML links and asset paths to relative ./ paths
         $html = str_replace([
+            'href="' . $exportRoot . '/portfolio/download"',
             'href="' . $exportRoot . '/cv/download"',
             'href="' . $exportRoot . '/cv"',
             'href="' . $exportRoot . '"',
@@ -147,6 +156,7 @@ class ExportPortfolioCommand extends Command
             $exportRoot . '/files/',
             $exportRoot . '/images/',
         ], [
+            'href="' . $encodedPortfolioPdfPath . '" download="' . $escapedPortfolioPdfName . '"',
             'href="' . $encodedCvPath . '" download="' . $escapedCvName . '"',
             'href="./cv.html"',
             'href="./index.html"',

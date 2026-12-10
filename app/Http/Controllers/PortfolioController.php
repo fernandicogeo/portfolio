@@ -12,47 +12,28 @@ class PortfolioController extends Controller
      */
     public function index(): View
     {
-        $data = config('portfolio');
+        return view('portfolio.index', $this->buildPortfolioViewData());
+    }
 
-        // Resolve multi-screenshot availability so uploaded images render automatically in cards and modals.
-        $projects = array_map(function (array $project): array {
-            $slides = array_map(function (array $shot): array {
-                $relativePath = $shot['path'] ?? '';
-                $fullPath = public_path($relativePath);
-                $hasImage = $relativePath !== '' && is_file($fullPath);
+    /**
+     * Render the Light-Mode printable full portfolio view used for PDF generation.
+     */
+    public function portfolioPdfView(): View
+    {
+        return view('portfolio.pdf', $this->buildPortfolioViewData());
+    }
 
-                return [
-                    'path' => $relativePath,
-                    'caption' => $shot['caption'] ?? '',
-                    'has_image' => $hasImage,
-                    'url' => $hasImage ? asset($relativePath) . '?v=' . filemtime($fullPath) : null,
-                ];
-            }, $project['screenshots'] ?? []);
+    /**
+     * Download the generated Portfolio PDF file.
+     */
+    public function downloadPortfolioPdf(): BinaryFileResponse
+    {
+        $filename = config('portfolio.profile.portfolio_pdf_filename', 'Portfolio - Fernandico Geovardo.pdf');
+        $filePath = $this->resolvePublicFilePath($filename, 'Portfolio PDF file not found.');
 
-            $project['screenshots'] = $slides;
-            $project['cover'] = $slides[0] ?? null;
-
-            return $project;
-        }, $data['projects']);
-
-        $profile = $data['profile'];
-        $photoRel = $profile['photo'] ?? '';
-        $photoFullPath = $photoRel !== '' ? public_path($photoRel) : '';
-        $hasPhoto = $photoRel !== '' && is_file($photoFullPath);
-        $profile['has_photo'] = $hasPhoto;
-        $profile['photo_url'] = $hasPhoto
-            ? asset(implode('/', array_map('rawurlencode', explode('/', $photoRel)))) . '?v=' . filemtime($photoFullPath)
-            : null;
-
-        return view('portfolio.index', [
-            'profile' => $profile,
-            'highlights' => $data['highlights'],
-            'education' => $data['education'],
-            'experiences' => $data['experiences'],
-            'careerInterests' => $data['career_interests'],
-            'skills' => $data['skills'],
-            'projectCategories' => $data['project_categories'] ?? [],
-            'projects' => $projects,
+        return response()->download($filePath, $filename, [
+            'Content-Type' => 'application/pdf',
+            'Cache-Control' => 'no-cache, must-revalidate',
         ]);
     }
 
@@ -97,12 +78,65 @@ class PortfolioController extends Controller
         ]);
     }
 
+    /**
+     * Build shared portfolio view data with resolved asset URLs and cache-busting timestamps.
+     */
+    private function buildPortfolioViewData(): array
+    {
+        $data = config('portfolio');
+
+        $projects = array_map(function (array $project): array {
+            $slides = array_map(function (array $shot): array {
+                $relativePath = $shot['path'] ?? '';
+                $fullPath = public_path($relativePath);
+                $hasImage = $relativePath !== '' && is_file($fullPath);
+
+                return [
+                    'path' => $relativePath,
+                    'caption' => $shot['caption'] ?? '',
+                    'has_image' => $hasImage,
+                    'url' => $hasImage ? asset($relativePath) . '?v=' . filemtime($fullPath) : null,
+                ];
+            }, $project['screenshots'] ?? []);
+
+            $project['screenshots'] = $slides;
+            $project['cover'] = $slides[0] ?? null;
+
+            return $project;
+        }, $data['projects']);
+
+        $profile = $data['profile'];
+        $photoRel = $profile['photo'] ?? '';
+        $photoFullPath = $photoRel !== '' ? public_path($photoRel) : '';
+        $hasPhoto = $photoRel !== '' && is_file($photoFullPath);
+        $profile['has_photo'] = $hasPhoto;
+        $profile['photo_url'] = $hasPhoto
+            ? asset(implode('/', array_map('rawurlencode', explode('/', $photoRel)))) . '?v=' . filemtime($photoFullPath)
+            : null;
+
+        return [
+            'profile' => $profile,
+            'highlights' => $data['highlights'],
+            'education' => $data['education'],
+            'experiences' => $data['experiences'],
+            'careerInterests' => $data['career_interests'],
+            'skills' => $data['skills'],
+            'projectCategories' => $data['project_categories'] ?? [],
+            'projects' => $projects,
+        ];
+    }
+
     private function resolveCvPath(): string
     {
         $filename = config('portfolio.profile.cv_filename', 'CV ATS - FERNANDICO GEOVARDO.pdf');
-        $filePath = public_path('files/' . $filename);
 
-        abort_unless(is_file($filePath), 404, 'CV file not found.');
+        return $this->resolvePublicFilePath($filename, 'CV file not found.');
+    }
+
+    private function resolvePublicFilePath(string $filename, string $notFoundMessage): string
+    {
+        $filePath = public_path('files/' . $filename);
+        abort_unless(is_file($filePath), 404, $notFoundMessage);
 
         return $filePath;
     }
